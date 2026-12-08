@@ -32,7 +32,7 @@ Distribution is via a versioned GitHub archive, not an npm registry publication.
 ```bash
 BYPARR_JS_API=http://127.0.0.1:8191/js/sessions \
 BYPARR_JS_PROXY=http://tailscale-proxy:1055 \
-npx -y --package=https://github.com/anpicasso/sunarp-vehicle-mcp/archive/refs/tags/v0.1.0.tar.gz sunarp-vehicle-mcp
+npx -y --package=https://github.com/anpicasso/sunarp-vehicle-mcp/archive/refs/tags/v0.1.1.tar.gz sunarp-vehicle-mcp
 ```
 
 The process speaks MCP over **stdio** and waits silently for a client; it is not an interactive CLI. Remove the `BYPARR_JS_PROXY` line if you do not need a proxy.
@@ -47,7 +47,7 @@ mcp_servers:
     command: npx
     args:
       - -y
-      - --package=https://github.com/anpicasso/sunarp-vehicle-mcp/archive/refs/tags/v0.1.0.tar.gz
+      - --package=https://github.com/anpicasso/sunarp-vehicle-mcp/archive/refs/tags/v0.1.1.tar.gz
       - sunarp-vehicle-mcp
     timeout: 240
     env:
@@ -64,7 +64,7 @@ Merge into `~/.codex/config.toml`:
 ```toml
 [mcp_servers.sunarp-vehicle]
 command = "npx"
-args = ["-y", "--package=https://github.com/anpicasso/sunarp-vehicle-mcp/archive/refs/tags/v0.1.0.tar.gz", "sunarp-vehicle-mcp"]
+args = ["-y", "--package=https://github.com/anpicasso/sunarp-vehicle-mcp/archive/refs/tags/v0.1.1.tar.gz", "sunarp-vehicle-mcp"]
 tool_timeout_sec = 240
 
 [mcp_servers.sunarp-vehicle.env]
@@ -77,7 +77,7 @@ Check `codex mcp list` and `/mcp` in Codex. [Codex MCP documentation](https://de
 ### Claude Code
 
 ```bash
-claude mcp add-json --scope user sunarp-vehicle '{"type":"stdio","command":"npx","args":["-y","--package=https://github.com/anpicasso/sunarp-vehicle-mcp/archive/refs/tags/v0.1.0.tar.gz","sunarp-vehicle-mcp"],"env":{"BYPARR_JS_API":"http://127.0.0.1:8191/js/sessions","BYPARR_JS_PROXY":"http://tailscale-proxy:1055"}}'
+claude mcp add-json --scope user sunarp-vehicle '{"type":"stdio","command":"npx","args":["-y","--package=https://github.com/anpicasso/sunarp-vehicle-mcp/archive/refs/tags/v0.1.1.tar.gz","sunarp-vehicle-mcp"],"env":{"BYPARR_JS_API":"http://127.0.0.1:8191/js/sessions","BYPARR_JS_PROXY":"http://tailscale-proxy:1055"}}'
 ```
 
 Remove the `BYPARR_JS_PROXY` property for direct egress. Check `claude mcp get sunarp-vehicle` and `/mcp` in Claude. [Claude MCP documentation](https://code.claude.com/docs/en/mcp).
@@ -132,6 +132,7 @@ The response includes **native MCP image content** as well as `structuredContent
 
 The **tool description**, **server instructions**, **result text**, and optional **`interpret_vehicle_sunarp` prompt** nudge the agent to:
 
+- Obtain registered owner names **only after reading the image**; they are not structured JSON fields. If absent or illegible, report that ownership could not be determined.
 - Read additional vehicle fields from the image (e.g. make, model, color, serial/VIN, engine number, owners and status).
 - Combine those fields with the structured registry fields, keeping image-derived values identifiable.
 - Preserve identifiers; report unreadable fields, conflicts and ambiguous registry matches instead of guessing.

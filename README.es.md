@@ -32,7 +32,7 @@ Se distribuye mediante un archivo versionado de GitHub, no mediante una publicac
 ```bash
 BYPARR_JS_API=http://127.0.0.1:8191/js/sessions \
 BYPARR_JS_PROXY=http://tailscale-proxy:1055 \
-npx -y --package=https://github.com/anpicasso/sunarp-vehicle-mcp/archive/refs/tags/v0.1.0.tar.gz sunarp-vehicle-mcp
+npx -y --package=https://github.com/anpicasso/sunarp-vehicle-mcp/archive/refs/tags/v0.1.1.tar.gz sunarp-vehicle-mcp
 ```
 
 El proceso habla MCP por **stdio** y espera silenciosamente a un cliente; no es una CLI interactiva. Elimina la línea `BYPARR_JS_PROXY` si no necesitas proxy.
@@ -47,7 +47,7 @@ mcp_servers:
     command: npx
     args:
       - -y
-      - --package=https://github.com/anpicasso/sunarp-vehicle-mcp/archive/refs/tags/v0.1.0.tar.gz
+      - --package=https://github.com/anpicasso/sunarp-vehicle-mcp/archive/refs/tags/v0.1.1.tar.gz
       - sunarp-vehicle-mcp
     timeout: 240
     env:
@@ -64,7 +64,7 @@ Combina lo siguiente con `~/.codex/config.toml`:
 ```toml
 [mcp_servers.sunarp-vehicle]
 command = "npx"
-args = ["-y", "--package=https://github.com/anpicasso/sunarp-vehicle-mcp/archive/refs/tags/v0.1.0.tar.gz", "sunarp-vehicle-mcp"]
+args = ["-y", "--package=https://github.com/anpicasso/sunarp-vehicle-mcp/archive/refs/tags/v0.1.1.tar.gz", "sunarp-vehicle-mcp"]
 tool_timeout_sec = 240
 
 [mcp_servers.sunarp-vehicle.env]
@@ -77,7 +77,7 @@ Comprueba `codex mcp list` y `/mcp` en Codex. [Documentación MCP de Codex](http
 ### Claude Code
 
 ```bash
-claude mcp add-json --scope user sunarp-vehicle '{"type":"stdio","command":"npx","args":["-y","--package=https://github.com/anpicasso/sunarp-vehicle-mcp/archive/refs/tags/v0.1.0.tar.gz","sunarp-vehicle-mcp"],"env":{"BYPARR_JS_API":"http://127.0.0.1:8191/js/sessions","BYPARR_JS_PROXY":"http://tailscale-proxy:1055"}}'
+claude mcp add-json --scope user sunarp-vehicle '{"type":"stdio","command":"npx","args":["-y","--package=https://github.com/anpicasso/sunarp-vehicle-mcp/archive/refs/tags/v0.1.1.tar.gz","sunarp-vehicle-mcp"],"env":{"BYPARR_JS_API":"http://127.0.0.1:8191/js/sessions","BYPARR_JS_PROXY":"http://tailscale-proxy:1055"}}'
 ```
 
 Elimina la propiedad `BYPARR_JS_PROXY` para salida directa. Comprueba `claude mcp get sunarp-vehicle` y `/mcp` en Claude. [Documentación MCP de Claude](https://code.claude.com/docs/en/mcp).
@@ -132,6 +132,7 @@ La respuesta incluye **contenido de imagen nativo MCP** y `structuredContent.ima
 
 La **descripción de la herramienta**, las **instrucciones del servidor**, el **texto del resultado** y el **prompt opcional `interpret_vehicle_sunarp`** orientan al agente para:
 
+- Obtener los nombres de los propietarios registrados **solo después de leer la imagen**; no vienen como campos JSON estructurados. Si faltan o no son legibles, indicar que no se pudo determinar la titularidad.
 - Leer los campos adicionales de la ficha: por ejemplo marca, modelo, color, serie/VIN, motor, propietarios y estado.
 - Combinarlos con los datos registrales estructurados, identificando qué valores provienen de la imagen.
 - Preservar identificadores y señalar campos ilegibles, contradicciones o coincidencias registrales ambiguas, sin adivinar.

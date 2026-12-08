@@ -31,11 +31,13 @@ function mock(result = fixture()) {
 test("one tool, English schema, image content, prompt, proxy and guaranteed close", async () => {
   const m = mock(); const c = await connect(m.request);
   try {
-    assert.equal(c.getServerVersion().version, "0.1.0");
+    assert.equal(c.getServerVersion().version, "0.1.1");
     assert.equal(c.getInstructions(), guidance);
     const { tools } = await c.listTools();
     assert.equal(tools.length, 1);
     assert.equal(tools[0].name, "lookup_vehicle_sunarp");
+    assert.ok(tools[0].description.includes("registered vehicle owner(s), but only after processing the returned image"));
+    assert.ok(!tools[0].outputSchema.properties.owners);
     assert.ok(tools[0].outputSchema.properties.imageBase64);
     const result = await c.callTool({ name: tools[0].name, arguments: { plate: "ABC123" } });
     assert.equal(result.isError, false);

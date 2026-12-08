@@ -1,6 +1,6 @@
 {
   "name": "sunarp-vehicle-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read-only SUNARP vehicle lookup through Byparr JS API sessions.",
   "type": "module",
   "bin": { "sunarp-vehicle-mcp": "server.js" },
